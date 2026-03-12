@@ -1,0 +1,128 @@
+/* PowerNoshBillCheck.com - Application Styles */
+
+:root {
+  --pnb-primary: #2563eb;
+  --pnb-primary-dark: #1d4ed8;
+  --pnb-success: #16a34a;
+  --pnb-body-bg: #f8fafc;
+  --pnb-card-border: rgba(0,0,0,.06);
+  --pnb-sidebar-width: 240px;
+}
+
+/* Base */
+body {
+  background: var(--pnb-body-bg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #1e293b;
+}
+
+/* Typography */
+h1,h2,h3,h4,h5,h6 { color: #0f172a; }
+
+/* Navbar */
+.navbar-brand { letter-spacing: -.5px; }
+
+/* Cards */
+.card {
+  border-radius: 12px !important;
+}
+
+.card-header {
+  border-radius: 12px 12px 0 0 !important;
+  border-bottom: 1px solid rgba(0,0,0,.06) !important;
+}
+
+/* Tables */
+.table th {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: #64748b;
+}
+
+.table td { font-size: 14px; }
+
+/* Buttons */
+.btn { border-radius: 8px; font-weight: 500; }
+.btn-sm { font-size: 13px; }
+
+/* Badges */
+.badge { font-weight: 500; }
+
+/* Form controls */
+.form-control, .form-select, .input-group-text {
+  border-radius: 8px !important;
+  border-color: #e2e8f0;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--pnb-primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+
+/* Input groups */
+.input-group .form-control:not(:first-child) { border-radius: 0 8px 8px 0 !important; }
+.input-group .form-control:not(:last-child) { border-radius: 8px 0 0 8px !important; }
+.input-group .input-group-text:first-child { border-radius: 8px 0 0 8px !important; }
+.input-group .input-group-text:last-child { border-radius: 0 8px 8px 0 !important; }
+.input-group .btn:last-child { border-radius: 0 8px 8px 0 !important; }
+
+/* Alerts */
+.alert { border-radius: 10px; border: none; }
+
+/* Stats cards hover */
+.card:hover { transform: translateY(-1px); transition: transform .15s ease; }
+
+/* Dashboard layout */
+.dashboard-content {
+  min-height: calc(100vh - 56px);
+}
+
+/* Landing page */
+.hero-section {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+}
+
+/* Utility */
+.font-monospace { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+.cursor-pointer { cursor: pointer; }
+.text-truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Progress bar enhancements */
+.progress { border-radius: 10px; }
+.progress-bar { border-radius: 10px; }
+
+/* Responsive table */
+@media (max-width: 768px) {
+  .table-responsive { font-size: 13px; }
+  .card-body { padding: 16px !important; }
+}
+
+/* Print styles */
+@media print {
+  .navbar, .btn, .alert { display: none !important; }
+  .card { box-shadow: none !important; border: 1px solid #ddd !important; }
+}
+
+/* Loading overlay */
+.loading-overlay {
+  position: fixed; inset: 0;
+  background: rgba(255,255,255,.8);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999;
+}
+
+/* Toast */
+.toast-container { z-index: 1100; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }

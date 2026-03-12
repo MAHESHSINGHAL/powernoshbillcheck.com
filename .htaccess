@@ -1,0 +1,66 @@
+# PowerNoshBillCheck.com - Apache Configuration
+
+Options -Indexes
+Options -MultiViews
+
+# ── Rewrite rules ──────────────────────────────────────────────────────────────
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Prevent direct access to sensitive directories
+  RewriteRule ^(includes|cron|logs|sql)/ - [F,L]
+
+  # Allow access to uploads (PDFs etc) only via PHP
+  RewriteRule ^uploads/ - [F,L]
+</IfModule>
+
+# ── Security headers ───────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), camera=(), microphone=()"
+
+  # HSTS (only on HTTPS)
+  # Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+
+  # Remove PHP version from headers
+  Header unset X-Powered-By
+</IfModule>
+
+# ── PHP settings ───────────────────────────────────────────────────────────────
+<IfModule mod_php8.c>
+  php_value upload_max_filesize 25M
+  php_value post_max_size 30M
+  php_value max_execution_time 120
+  php_value memory_limit 256M
+  php_flag display_errors Off
+  php_flag log_errors On
+</IfModule>
+
+# Deny access to hidden files
+<FilesMatch "^\.|\.env$|\.log$|\.sql$|composer\.json$|composer\.lock$">
+  Order Allow,Deny
+  Deny from all
+</FilesMatch>
+
+# ── Caching for assets ─────────────────────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>
+
+# ── Gzip compression ──────────────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json
+</IfModule>
+
+# Default charset
+AddDefaultCharset UTF-8
