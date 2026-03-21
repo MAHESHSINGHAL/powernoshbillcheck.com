@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PowerNosh Bill Check</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    header .logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    header h1 { font-size: 20px; font-weight: 700; }
+    header span { color: #f59e0b; }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero h2 .highlight {
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #94a3b8;
+      max-width: 480px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    .btn-google {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      color: #1e293b;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .btn-google:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    .btn-google svg { width: 22px; height: 22px; }
+
+    .features {
+      display: flex;
+      gap: 20px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 800px;
+    }
+
+    .feature {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 24px;
+      width: 220px;
+      text-align: left;
+    }
+
+    .feature .icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .feature h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .feature p {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .error-banner {
+      background: #7f1d1d;
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+      padding: 12px 24px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    footer {
+      padding: 20px 40px;
+      text-align: center;
+      color: #475569;
+      font-size: 13px;
+      border-top: 1px solid #1e293b;
+    }
+
+    /* Bills page */
+    #bills-section { display: none; }
+
+    .bills-header {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .bills-header h2 { font-size: 24px; font-weight: 700; }
+
+    .btn-logout {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #94a3b8;
+      padding: 8px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      transition: border-color 0.15s;
+    }
+
+    .btn-logout:hover { border-color: #ef4444; color: #f87171; }
+
+    .bill-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px 24px;
+      width: 100%;
+      max-width: 900px;
+      margin-bottom: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bill-card .bill-subject {
+      font-size: 16px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    .bill-card .bill-meta {
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .bill-card .bill-snippet {
+      font-size: 13px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .loading {
+      color: #64748b;
+      font-size: 16px;
+    }
+
+    .empty-state {
+      color: #475569;
+      font-size: 16px;
+      padding: 60px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">&#9889;</div>
+    <h1>PowerNosh <span>Bill Check</span></h1>
+  </header>
+
+  <!-- Landing Section -->
+  <main id="landing-section">
+    <div class="hero">
+      <h2>Find all your <span class="highlight">utility bills</span><br/>in one place</h2>
+      <p>Connect your Gmail securely. We scan your inbox for electricity, power, and utility bills — no password sharing.</p>
+
+      <div id="error-box" class="error-banner" style="display:none;"></div>
+
+      <a href="/auth/google" class="btn-google">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#EA4335" d="M24 9.5c3.14 0 5.95 1.08 8.17 2.85l6.1-6.1C34.46 3.09 29.52 1 24 1 14.82 1 7.07 6.48 3.64 14.22l7.1 5.52C12.48 13.36 17.77 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.52 24.5c0-1.64-.15-3.22-.42-4.75H24v9h12.7c-.55 2.95-2.2 5.45-4.68 7.13l7.18 5.58C43.44 37.36 46.52 31.36 46.52 24.5z"/>
+          <path fill="#FBBC05" d="M10.74 28.26A14.57 14.57 0 0 1 9.5 24c0-1.48.26-2.91.72-4.26l-7.1-5.52A23.93 23.93 0 0 0 0 24c0 3.84.9 7.47 2.5 10.7l8.24-6.44z"/>
+          <path fill="#34A853" d="M24 47c5.52 0 10.15-1.83 13.54-4.96l-7.18-5.58c-1.83 1.23-4.18 1.95-6.36 1.95-6.23 0-11.52-3.86-13.26-9.24l-8.24 6.44C7.07 41.52 14.82 47 24 47z"/>
+        </svg>
+        Connect Gmail
+      </a>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="icon">&#128274;</div>
+        <h3>Read-only Access</h3>
+        <p>We only request read access to your Gmail. We never send, delete, or modify emails.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">&#9889;</div>
+        <h3>Instant Results</h3>
+        <p>Finds electricity, power, water and utility bills from the last 6 months automatically.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">&#128683;</div>
+        <h3>No Storage</h3>
+        <p>We do not store your emails or personal data. Everything is fetched in real time.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bills Section (loaded via JS after OAuth) -->
+  <main id="bills-section">
+    <div class="bills-header">
+      <h2>Your Bills</h2>
+      <a href="/logout" class="btn-logout">Sign out</a>
+    </div>
+    <div id="bills-list"><p class="loading">Loading your bills...</p></div>
+  </main>
+
+  <footer>
+    &copy; 2026 PowerNosh Bill Check &mdash; Secure, read-only Gmail access
+  </footer>
+
+  <script>
+    // Show error message from URL params
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('error')) {
+      const messages = {
+        access_denied: 'You declined Gmail access. Please try again and allow access to continue.',
+        auth_failed: 'Authentication failed. Please try again.',
+        session_expired: 'Your session expired. Please sign in again.'
+      };
+      const box = document.getElementById('error-box');
+      box.textContent = messages[params.get('error')] || 'An error occurred. Please try again.';
+      box.style.display = 'block';
+    }
+
+    // If on /bills path, hide landing and show bills
+    if (window.location.pathname === '/bills') {
+      document.getElementById('landing-section').style.display = 'none';
+      document.getElementById('bills-section').style.display = 'flex';
+      document.getElementById('bills-section').style.flexDirection = 'column';
+      document.getElementById('bills-section').style.alignItems = 'center';
+
+      fetch('/bills', { headers: { 'Accept': 'application/json' } })
+        .then(r => r.json())
+        .then(data => {
+          const list = document.getElementById('bills-list');
+          if (!data.success || data.bills.length === 0) {
+            list.innerHTML = '<p class="empty-state">No bill-related emails found in the last 6 months.</p>';
+            return;
+          }
+          list.innerHTML = data.bills.map(bill => `
+            <div class="bill-card">
+              <div class="bill-subject">${escapeHtml(bill.subject || '(No subject)')}</div>
+              <div class="bill-meta">From: ${escapeHtml(bill.from)} &bull; ${escapeHtml(bill.date)}</div>
+              <div class="bill-snippet">${escapeHtml(bill.snippet)}</div>
+            </div>
+          `).join('');
+        })
+        .catch(() => {
+          document.getElementById('bills-list').innerHTML = '<p class="empty-state">Failed to load bills. Please try again.</p>';
+        });
+    }
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+  </script>
+</body>
+</html>
